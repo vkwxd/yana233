@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Мой маршрут по Беларуси — выгодные туры с точной сметой</title>
+<meta name="description" content="Лучшие туры по Беларуси с точной стоимостью и почасовым расписанием. Замки, пущи, гастрономия и городские выходные." />
+<meta property="og:title" content="Мой маршрут по Беларуси" />
+<meta property="og:description" content="Выгодные туры по Беларуси с точной сметой и расписанием по часам" />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://images.unsplash.com/photo-1584559133583-7c4a23ac46ff?auto=format&fit=crop&w=1200&q=80" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-mark">🇧🇾</span>
+      <span>Мой маршрут<br>по Беларуси</span>
+    </a>
+    <button class="burger" id="burgerBtn" aria-label="Меню">☰</button>
+    <nav class="nav" id="mainNav">
+      <a href="index.html" class="active">Главная</a>
+      <a href="builder.html">Подобрать тур</a>
+      <a href="search.html">Поиск мест</a>
+      <button class="icon-btn" id="themeBtn" aria-label="Сменить тему">🌙</button>
+      <button class="icon-btn" id="musicBtn" aria-label="Фоновая музыка">🔇</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero hero-home">
+    <div class="hero-bg">
+      <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1584559133583-7c4a23ac46ff?auto=format&fit=crop&w=1800&q=80">
+        <source src="https://cdn.coverr.co/videos/coverr-aerial-view-of-a-castle-1573/1080p.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="container hero-content">
+      <span class="hero-tag">✨ Точная смета · Расписание по часам</span>
+      <h1>Откройте Беларусь <em>по-новому</em> — с точной сметой</h1>
+      <p>Замки, пущи, гастрономия и городские выходные. Мы считаем стоимость до последнего рубля и расписываем каждую минуту.</p>
+      <div class="hero-actions">
+        <a href="builder.html" class="btn btn-primary">Подобрать тур →</a>
+        <a href="#tours" class="btn btn-ghost">Смотреть туры</a>
+      </div>
+      <div class="hero-stats">
+        <div><b data-count="120">0</b><span>маршрутов</span></div>
+        <div><b data-count="6">0</b><span>областей</span></div>
+        <div><b data-count="100">0</b><span>% прозрачные цены</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOURS -->
+  <section class="section" id="tours">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Самые выгодные туры</h2>
+          <div class="muted">Отсортированы по соотношению «впечатления / цена»</div>
+        </div>
+        <div class="sort-tabs" id="sortTabs">
+          <button class="active" data-sort="value">Выгодные</button>
+          <button data-sort="price">Дешевле</button>
+          <button data-sort="days">Дольше</button>
+        </div>
+      </div>
+      <div class="grid" id="toursGrid"></div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><h2>Как это работает</h2></div>
+      <div class="steps">
+        <article class="step">
+          <div class="step-num">01</div>
+          <h3>Смотрите выгодные туры</h3>
+          <p>Точная стоимость, разбитая по статьям, и почасовое расписание каждого дня.</p>
+        </article>
+        <article class="step">
+          <div class="step-num">02</div>
+          <h3>Подбираете под себя</h3>
+          <p>Укажите город, бюджет, транспорт и интересы — получите персональные рекомендации.</p>
+        </article>
+        <article class="step">
+          <div class="step-num">03</div>
+          <h3>Отправляетесь в путь</h3>
+          <p>Всё готово: маршрут, смета, инфраструктура и лучшие места для фото.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- POPULAR PLACES -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Популярные места</h2>
+          <div class="muted">С графиком работы, инфраструктурой и фактами</div>
+        </div>
+        <a href="search.html" class="btn btn-ghost">Все места →</a>
+      </div>
+      <div class="grid" id="popularPlacesGrid"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© 2026 «Мой маршрут по Беларуси». Прототип · демонстрационные данные.</p>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modalBg" aria-hidden="true">
+  <div class="modal" id="modalContent" role="dialog" aria-modal="true"></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

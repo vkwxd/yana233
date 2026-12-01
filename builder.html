@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Подобрать тур — Мой маршрут по Беларуси</title>
+<meta name="description" content="Персональный подбор тура по Беларуси: город, бюджет, транспорт, интересы. Получите 3 лучших варианта с процентом совпадения." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo"><span class="logo-mark">🇧🇾</span><span>Мой маршрут<br>по Беларуси</span></a>
+    <button class="burger" id="burgerBtn" aria-label="Меню">☰</button>
+    <nav class="nav" id="mainNav">
+      <a href="index.html">Главная</a>
+      <a href="builder.html" class="active">Подобрать тур</a>
+      <a href="search.html">Поиск мест</a>
+      <button class="icon-btn" id="themeBtn" aria-label="Сменить тему">🌙</button>
+      <button class="icon-btn" id="musicBtn" aria-label="Фоновая музыка">🔇</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-builder">
+    <div class="container hero-content">
+      <span class="hero-tag">✨ Персональный подбор</span>
+      <h1>Расскажите о поездке мечты — соберём маршрут</h1>
+      <p>4 коротких шага: город, транспорт, интересы, бюджет. Алгоритм подберёт 3 лучших тура с пересчитанной стоимостью.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-steps" id="progressSteps">
+          <span data-step="1" class="active">1. База</span>
+          <span data-step="2">2. Транспорт</span>
+          <span data-step="3">3. Интересы</span>
+          <span data-step="4">4. Бюджет</span>
+        </div>
+      </div>
+
+      <form class="builder-card" id="builderForm">
+        <div class="step-pane active" data-step="1">
+          <h2 class="step-title">Начнём с базы</h2>
+          <p class="step-sub">Откуда выезжаете и с кем едете?</p>
+          <div class="field-grid">
+            <div class="field">
+              <label>Город отправления</label>
+              <select name="city">
+                <option>Минск</option><option>Гомель</option><option>Брест</option>
+                <option>Витебск</option><option>Гродно</option><option>Могилёв</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Количество человек</label>
+              <input type="number" name="people" min="1" max="20" value="2" />
+            </div>
+            <div class="field">
+              <label>Количество дней</label>
+              <input type="number" name="days" min="1" max="7" value="2" />
+            </div>
+          </div>
+        </div>
+
+        <div class="step-pane" data-step="2">
+          <h2 class="step-title">Как добираетесь?</h2>
+          <p class="step-sub">Выберите транспорт до города и по городу.</p>
+          <div class="field">
+            <label>Транспорт до города</label>
+            <div class="choice-group">
+              <label class="chip"><input type="radio" name="transportTo" value="car" /> 🚗 Авто</label>
+              <label class="chip"><input type="radio" name="transportTo" value="train" /> 🚆 Поезд</label>
+              <label class="chip"><input type="radio" name="transportTo" value="bus" /> 🚌 Автобус</label>
+            </div>
+          </div>
+          <div class="field" style="margin-top:20px;">
+            <label>Транспорт по городу</label>
+            <div class="choice-group">
+              <label class="chip"><input type="radio" name="transportIn" value="walk" /> 🚶 Пешком</label>
+              <label class="chip"><input type="radio" name="transportIn" value="public" /> 🚇 Общественный</label>
+              <label class="chip"><input type="radio" name="transportIn" value="taxi" /> 🚕 Такси</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-pane" data-step="3">
+          <h2 class="step-title">Что вам интересно?</h2>
+          <p class="step-sub">Отметьте всё, что хочется увидеть и попробовать.</p>
+          <div class="field">
+            <label>Развлечения</label>
+            <div class="choice-group">
+              <label class="chip"><input type="checkbox" name="fun" value="museum" /> 🏛 Музеи</label>
+              <label class="chip"><input type="checkbox" name="fun" value="nature" /> 🌲 Природа</label>
+              <label class="chip"><input type="checkbox" name="fun" value="park" /> 🌳 Парки</label>
+              <label class="chip"><input type="checkbox" name="fun" value="mall" /> 🛍 ТРЦ</label>
+              <label class="chip"><input type="checkbox" name="fun" value="cinema" /> 🎬 Кино</label>
+              <label class="chip"><input type="checkbox" name="fun" value="gastro" /> 🍽 Гастрономия</label>
+            </div>
+          </div>
+          <div class="field" style="margin-top:20px;">
+            <label>Питание</label>
+            <div class="choice-group">
+              <label class="chip"><input type="checkbox" name="food" value="national" /> 🥟 Национальная</label>
+              <label class="chip"><input type="checkbox" name="food" value="vegetarian" /> 🥗 Вегетарианское</label>
+              <label class="chip"><input type="checkbox" name="food" value="fastfood" /> 🍔 Фастфуд</label>
+              <label class="chip"><input type="checkbox" name="food" value="halal" /> 🕌 Халяль</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-pane" data-step="4">
+          <h2 class="step-title">Бюджет поездки</h2>
+          <p class="step-sub">Сколько готовы потратить на одного человека?</p>
+          <div class="range-wrap">
+            <input type="range" name="budget" min="50" max="1000" step="10" value="300" id="budgetRange" />
+            <div class="range-value" id="budgetValue">300 BYN</div>
+          </div>
+          <div class="field" style="margin-top:20px;">
+            <label>Темп поездки</label>
+            <div class="choice-group">
+              <label class="chip"><input type="radio" name="pace" value="calm" /> 🌿 Спокойный</label>
+              <label class="chip"><input type="radio" name="pace" value="active" /> ⚡ Насыщенный</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-nav">
+          <button type="button" class="btn btn-ghost" id="btnBack" style="visibility:hidden;">← Назад</button>
+          <button type="button" class="btn btn-primary" id="btnNext">Далее →</button>
+          <button type="submit" class="btn btn-primary" id="btnSubmit" style="display:none;">✨ Подобрать туры</button>
+        </div>
+      </form>
+
+      <section id="results" style="display:none;margin-top:34px;">
+        <div class="section-head">
+          <div>
+            <h2>Ваши рекомендации</h2>
+            <div class="muted">Топ-3 по проценту совпадения</div>
+          </div>
+          <button class="btn btn-ghost" id="btnReset">↺ Изменить параметры</button>
+        </div>
+        <div class="result-note" id="resultNote"></div>
+        <div class="grid" id="resultsGrid"></div>
+      </section>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="container"><p>© 2026 «Мой маршрут по Беларуси».</p></div></footer>
+
+<div class="modal-bg" id="modalBg" aria-hidden="true"><div class="modal" id="modalContent" role="dialog" aria-modal="true"></div></div>
+
+<script src="js/data.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Карточка тура — Мой маршрут по Беларуси</title>
+<meta name="description" content="Подробная карточка тура: смета, почасовое расписание, что включено, карта и бронирование." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo"><span class="logo-mark">🇧🇾</span><span>Мой маршрут<br>по Беларуси</span></a>
+    <button class="burger" id="burgerBtn" aria-label="Меню">☰</button>
+    <nav class="nav" id="mainNav">
+      <a href="index.html">Главная</a>
+      <a href="builder.html">Подобрать тур</a>
+      <a href="search.html">Поиск мест</a>
+      <button class="icon-btn" id="themeBtn" aria-label="Сменить тему">🌙</button>
+      <button class="icon-btn" id="musicBtn" aria-label="Фоновая музыка">🔇</button>
+    </nav>
+  </div>
+</header>
+
+<main id="tourMain"></main>
+
+<footer class="site-footer"><div class="container"><p>© 2026 «Мой маршрут по Беларуси».</p></div></footer>
+
+<div class="modal-bg" id="modalBg" aria-hidden="true"><div class="modal" id="modalContent" role="dialog" aria-modal="true"></div></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/data.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

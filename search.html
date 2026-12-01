@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Поиск мест — Мой маршрут по Беларуси</title>
+<meta name="description" content="Найдите достопримечательности, музеи, рестораны, ТРЦ и кино в Беларуси: график работы, инфраструктура, факты." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo"><span class="logo-mark">🇧🇾</span><span>Мой маршрут<br>по Беларуси</span></a>
+    <button class="burger" id="burgerBtn" aria-label="Меню">☰</button>
+    <nav class="nav" id="mainNav">
+      <a href="index.html">Главная</a>
+      <a href="builder.html">Подобрать тур</a>
+      <a href="search.html" class="active">Поиск мест</a>
+      <button class="icon-btn" id="themeBtn" aria-label="Сменить тему">🌙</button>
+      <button class="icon-btn" id="musicBtn" aria-label="Фоновая музыка">🔇</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-search">
+    <div class="container hero-content">
+      <span class="hero-tag">🔎 Справочник мест</span>
+      <h1>Найдите место в Беларуси</h1>
+      <p>Достопримечательности, музеи, рестораны, ТРЦ и кино — с графиком, инфраструктурой и фактами.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="search-bar">
+        <input type="text" id="placeQuery" placeholder="Название или город..." />
+        <select id="placeCategory">
+          <option value="">Все категории</option>
+          <option value="Достопримечательность">Достопримечательности</option>
+          <option value="Музей">Музеи</option>
+          <option value="Ресторан">Рестораны</option>
+          <option value="Кино">Кино</option>
+          <option value="ТРЦ">ТРЦ</option>
+          <option value="Парк">Парки</option>
+        </select>
+        <button class="btn btn-primary" id="placeSearchBtn">Найти</button>
+      </div>
+      <div class="grid" id="placesGrid"></div>
+      <p id="noResults" class="muted" style="display:none;margin-top:20px;">Ничего не найдено. Попробуйте изменить запрос.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="container"><p>© 2026 «Мой маршрут по Беларуси».</p></div></footer>
+
+<script src="js/data.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
